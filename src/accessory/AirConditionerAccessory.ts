@@ -730,15 +730,17 @@ export default class AirConditionerAccessory extends BaseAccessory<MideaACDevice
       return;
     }
 
+    // Power is Active's job alone. A scene that turns the AC off still sends its
+    // mode, and HomeKit sends Active=1 with a mode picked in the Home app (#99).
     switch (value) {
       case this.platform.Characteristic.TargetHeaterCoolerState.AUTO:
-        await this.device.set_attribute({ POWER: true, MODE: ACMode.AUTO });
+        await this.device.set_attribute({ MODE: ACMode.AUTO });
         break;
       case this.platform.Characteristic.TargetHeaterCoolerState.COOL:
-        await this.device.set_attribute({ POWER: true, MODE: ACMode.COOLING });
+        await this.device.set_attribute({ MODE: ACMode.COOLING });
         break;
       case this.platform.Characteristic.TargetHeaterCoolerState.HEAT:
-        await this.device.set_attribute({ POWER: true, MODE: ACMode.HEATING });
+        await this.device.set_attribute({ MODE: ACMode.HEATING });
         break;
     }
 
